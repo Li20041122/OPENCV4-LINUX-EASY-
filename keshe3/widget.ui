@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Widget</class>
+ <widget class="QWidget" name="Widget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>摄像头图像处理器</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <property name="leftMargin">
+    <number>10</number>
+   </property>
+   <property name="topMargin">
+    <number>10</number>
+   </property>
+   <property name="rightMargin">
+    <number>10</number>
+   </property>
+   <property name="bottomMargin">
+    <number>10</number>
+   </property>
+   <item>
+    <widget class="QGroupBox" name="groupPreview">
+     <property name="title">
+      <string>预览</string>
+     </property>
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <horstretch>3</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <layout class="QVBoxLayout" name="previewLayout">
+      <item>
+       <widget class="QLabel" name="label">
+        <property name="minimumSize">
+         <size>
+          <width>480</width>
+          <height>360</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string>background-color: #1a1a2e; border-radius: 8px;</string>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="previewBottomLayout">
+        <item>
+         <widget class="QLabel" name="labelFps">
+          <property name="text">
+           <string>帧率: 0</string>
+          </property>
+          <property name="styleSheet">
+           <string>font-weight: bold; color: #4ecca3;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelRecordTime">
+          <property name="text">
+           <string>录制: 00:00</string>
+          </property>
+          <property name="styleSheet">
+           <string>font-weight: bold; color: #ff6b6b;</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="controlPanel">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>280</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>300</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <layout class="QVBoxLayout" name="controlLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="QGroupBox" name="groupCamera">
+        <property name="title">
+         <string>摄像头控制</string>
+        </property>
+        <layout class="QVBoxLayout" name="cameraLayout">
+         <item>
+          <layout class="QHBoxLayout" name="cameraButtonLayout">
+           <item>
+            <widget class="QPushButton" name="pushButton">
+             <property name="text">
+              <string>打开</string>
+             </property>
+             <property name="minimumHeight">
+              <number>35</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="pushButton_2">
+             <property name="text">
+              <string>关闭</string>
+             </property>
+             <property name="minimumHeight">
+              <number>35</number>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QFormLayout" name="cameraFormLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelCamera">
+             <property name="text">
+              <string>摄像头:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="comboCamera">
+             <item>
+              <property name="text">
+               <string>摄像头 0</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>摄像头 1</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>摄像头 2</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelResolution">
+             <property name="text">
+              <string>分辨率:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QComboBox" name="comboResolution">
+             <item>
+              <property name="text">
+               <string>640x480</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>800x600</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>1280x720</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>1920x1080</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupFilter">
+        <property name="title">
+         <string>滤镜效果</string>
+        </property>
+        <layout class="QVBoxLayout" name="filterLayout">
+         <item>
+          <widget class="QComboBox" name="comboBox">
+           <item>
+            <property name="text">
+             <string>原始图像</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>灰度</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>高斯模糊</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>中值模糊</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Canny边缘</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Sobel边缘</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>锐化</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>颜色反转</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>二值化</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>HSV调整</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>色彩增强</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>红色提取</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>绿色提取</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>蓝色提取</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>水平镜像</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>垂直镜像</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>旋转90度</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>旋转180度</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>卡通化</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>人脸检测</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>人脸美颜</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>动态贴纸</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>背景虚化</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="labelParamName">
+           <property name="text">
+            <string>参数:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSlider" name="sliderParam">
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>50</number>
+           </property>
+           <property name="value">
+            <number>15</number>
+           </property>
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="labelParam">
+           <property name="text">
+            <string>参数值: 15</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupWatermark">
+        <property name="title">
+         <string>水印设置</string>
+        </property>
+        <layout class="QVBoxLayout" name="watermarkLayout">
+         <item>
+          <widget class="QLineEdit" name="editWatermark">
+           <property name="placeholderText">
+            <string>输入水印文字</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="checkWatermark">
+           <property name="text">
+            <string>启用水印</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupRecord">
+        <property name="title">
+         <string>视频录制</string>
+        </property>
+        <layout class="QVBoxLayout" name="recordLayout">
+         <item>
+          <widget class="QPushButton" name="btnRecord">
+           <property name="text">
+            <string>开始录制</string>
+           </property>
+           <property name="minimumHeight">
+            <number>40</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnCapture">
+        <property name="text">
+         <string>截图</string>
+        </property>
+        <property name="minimumHeight">
+         <number>40</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="verticalSpacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

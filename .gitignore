@@ -1,0 +1,29 @@
+# Build directories
+build-*/
+debug/
+release/
+
+# Compiled files
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Qt generated files
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+*.qm
+.qmake.stash
+Makefile
+
+# IDE files
+*.pro.user
+*.pro.user.*
+.qmake.stash
+
+# Claude config
+.claude/
